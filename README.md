@@ -1,5 +1,7 @@
 # Tarea evaluable: Registro de pedidos de tienda 📦
 
+**Entrega hasta el día 9 de Diciembre**
+
 Esta rama es el **esqueleto de la entrega**. Tiene la estructura de paquetes, clases vacías con pistas (`TODO`) y el `pom.xml` ya configurado con todo lo que vas a necesitar. El resto lo construyes tú **con TDD**.
 
 ## Enunciado
