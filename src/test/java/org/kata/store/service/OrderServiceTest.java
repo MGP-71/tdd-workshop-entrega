@@ -107,8 +107,7 @@ class OrderServiceTest {
     @Test
     void shouldAdvanceOrderToNextStatus() {
         // Arrange
-        Order order = new Order(ORDER_ID, USER_ID, PRICE);
-        when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.of(order));
+        Order order = storedDraftOrder();
 
         // Act
         orderService.changeStatus(ORDER_ID, OrderStatus.PROCESSED);
@@ -120,8 +119,7 @@ class OrderServiceTest {
     @Test
     void shouldSaveOrderAfterStatusChange() {
         // Arrange
-        Order order = new Order(ORDER_ID, USER_ID, PRICE);
-        when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.of(order));
+        Order order = storedDraftOrder();
 
         // Act
         orderService.changeStatus(ORDER_ID, OrderStatus.PROCESSED);
@@ -146,8 +144,7 @@ class OrderServiceTest {
     @Test
     void shouldNotSaveOrderWhenTransitionIsInvalid() {
         // Arrange
-        Order order = new Order(ORDER_ID, USER_ID, PRICE);
-        when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.of(order));
+        storedDraftOrder();
 
         // Act
         assertThrows(IllegalStateException.class,
@@ -155,5 +152,11 @@ class OrderServiceTest {
 
         // Assert
         verify(orderRepository, never()).save(any());
+    }
+
+    private Order storedDraftOrder() {
+        Order order = new Order(ORDER_ID, USER_ID, PRICE);
+        when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.of(order));
+        return order;
     }
 }
