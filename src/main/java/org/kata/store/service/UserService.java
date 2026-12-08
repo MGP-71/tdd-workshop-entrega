@@ -1,5 +1,6 @@
 package org.kata.store.service;
 
+import org.kata.store.domain.User;
 import org.kata.store.repository.UserRepository;
 
 /*
@@ -20,6 +21,9 @@ public class UserService {
     }
 
     public void register(long id, String name, String surname) {
-        // TODO: dar de alta el usuario
+        if (userRepository.existsById(id)) {
+            throw new IllegalArgumentException("User with id " + id + " already exists");
+        }
+        userRepository.save(new User(id, name, surname));
     }
 }
