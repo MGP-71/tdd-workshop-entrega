@@ -20,11 +20,16 @@ public class Order {
     private final long id;
     private final long userId;
     private final BigDecimal price;
+    private OrderStatus status;
 
     public Order(long id, long userId, BigDecimal price) {
+        if (price == null || price.signum() <= 0) {
+            throw new IllegalArgumentException("Order price must be greater than zero");
+        }
         this.id = id;
         this.userId = userId;
         this.price = price;
+        this.status = OrderStatus.DRAFT;
     }
 
     public long id() {
@@ -40,6 +45,6 @@ public class Order {
     }
 
     public OrderStatus status() {
-        return null;
+        return status;
     }
 }
