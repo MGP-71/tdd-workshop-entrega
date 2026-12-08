@@ -10,4 +10,13 @@ package org.kata.store.domain;
  *   - Si no se cumple, se lanza una excepción con un mensaje claro.
  */
 public record User(long id, String name, String surname) {
+
+    public User {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("User name must not be blank");
+        }
+        if (surname == null || surname.isBlank()) {
+            throw new IllegalArgumentException("User surname must not be blank");
+        }
+    }
 }
