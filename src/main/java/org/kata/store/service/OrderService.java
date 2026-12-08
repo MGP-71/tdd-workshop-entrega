@@ -41,6 +41,9 @@ public class OrderService {
     }
 
     public void changeStatus(long orderId, OrderStatus target) {
-        // TODO: cambiar el estado del pedido
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new IllegalArgumentException("Order with id " + orderId + " does not exist"));
+        order.changeStatusTo(target);
+        orderRepository.save(order);
     }
 }
