@@ -49,6 +49,9 @@ public class Order {
     }
 
     public void changeStatusTo(OrderStatus target) {
-        // TODO: implementar el flujo de estados
+        if (target == null || target.ordinal() != status.ordinal() + 1) {
+            throw new IllegalStateException("Cannot change order status from " + status + " to " + target);
+        }
+        status = target;
     }
 }
