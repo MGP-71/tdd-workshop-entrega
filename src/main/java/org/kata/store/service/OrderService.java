@@ -31,7 +31,11 @@ public class OrderService {
     }
 
     public Order createOrder(long orderId, long userId, BigDecimal price) {
-        // TODO: crear el pedido
-        return null;
+        if (!userRepository.existsById(userId)) {
+            throw new IllegalArgumentException("User with id " + userId + " does not exist");
+        }
+        Order order = new Order(orderId, userId, price);
+        orderRepository.save(order);
+        return order;
     }
 }
