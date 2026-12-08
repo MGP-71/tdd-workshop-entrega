@@ -1,22 +1,18 @@
 package org.kata.store.domain;
 
-/*
- * TODO: Usuario de la tienda.
- *
- * Datos: id, nombre y apellidos.
- *
- * Requisitos (escribe primero el test de cada uno):
- *   - El nombre y los apellidos son obligatorios: ni nulos ni vacíos.
- *   - Si no se cumple, se lanza una excepción con un mensaje claro.
- */
 public record User(long id, String name, String surname) {
 
+    private static final String BLANK_NAME_MESSAGE = "User name must not be blank";
+    private static final String BLANK_SURNAME_MESSAGE = "User surname must not be blank";
+
     public User {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("User name must not be blank");
-        }
-        if (surname == null || surname.isBlank()) {
-            throw new IllegalArgumentException("User surname must not be blank");
+        requireText(name, BLANK_NAME_MESSAGE);
+        requireText(surname, BLANK_SURNAME_MESSAGE);
+    }
+
+    private static void requireText(String value, String message) {
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException(message);
         }
     }
 }
