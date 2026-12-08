@@ -47,4 +47,8 @@ public class Order {
     public OrderStatus status() {
         return status;
     }
+
+    public void changeStatusTo(OrderStatus target) {
+        // TODO: implementar el flujo de estados
+    }
 }
