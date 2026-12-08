@@ -2,20 +2,9 @@ package org.kata.store.domain;
 
 import java.math.BigDecimal;
 
-/*
- * TODO: Pedido de la tienda.
- *
- * Datos: id de pedido, id de usuario, estado (OrderStatus) y precio.
- *
- * Requisitos (escribe primero el test de cada uno):
- *   - Un pedido nuevo empieza en estado DRAFT.
- *   - El precio tiene que ser mayor que 0.
- *   - Cambia de estado siguiendo el flujo descrito en OrderStatus.
- *
- * Pista: para el precio, piensa en los casos límite (0, negativo, decimales).
- * Un @ParameterizedTest te ahorra repetir tests casi iguales.
- */
 public class Order {
+
+    private static final String NON_POSITIVE_PRICE_MESSAGE = "Order price must be greater than zero";
 
     private final long id;
     private final long userId;
@@ -24,7 +13,7 @@ public class Order {
 
     public Order(long id, long userId, BigDecimal price) {
         if (price == null || price.signum() <= 0) {
-            throw new IllegalArgumentException("Order price must be greater than zero");
+            throw new IllegalArgumentException(NON_POSITIVE_PRICE_MESSAGE);
         }
         this.id = id;
         this.userId = userId;
@@ -49,7 +38,7 @@ public class Order {
     }
 
     public void changeStatusTo(OrderStatus target) {
-        if (target == null || target.ordinal() != status.ordinal() + 1) {
+        if (!status.canTransitionTo(target)) {
             throw new IllegalStateException("Cannot change order status from " + status + " to " + target);
         }
         status = target;
