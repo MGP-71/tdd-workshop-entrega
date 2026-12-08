@@ -9,6 +9,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
+import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -98,6 +99,59 @@ class OrderServiceTest {
         // Act
         assertThrows(IllegalArgumentException.class,
                 () -> orderService.createOrder(ORDER_ID, USER_ID, BigDecimal.ZERO));
+
+        // Assert
+        verify(orderRepository, never()).save(any());
+    }
+
+    @Test
+    void shouldAdvanceOrderToNextStatus() {
+        // Arrange
+        Order order = new Order(ORDER_ID, USER_ID, PRICE);
+        when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.of(order));
+
+        // Act
+        orderService.changeStatus(ORDER_ID, OrderStatus.PROCESSED);
+
+        // Assert
+        assertEquals(OrderStatus.PROCESSED, order.status());
+    }
+
+    @Test
+    void shouldSaveOrderAfterStatusChange() {
+        // Arrange
+        Order order = new Order(ORDER_ID, USER_ID, PRICE);
+        when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.of(order));
+
+        // Act
+        orderService.changeStatus(ORDER_ID, OrderStatus.PROCESSED);
+
+        // Assert
+        verify(orderRepository).save(order);
+    }
+
+    @Test
+    void shouldRejectStatusChangeForUnknownOrder() {
+        // Arrange
+        when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.empty());
+
+        // Act
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> orderService.changeStatus(ORDER_ID, OrderStatus.PROCESSED));
+
+        // Assert
+        assertEquals("Order with id 5 does not exist", exception.getMessage());
+    }
+
+    @Test
+    void shouldNotSaveOrderWhenTransitionIsInvalid() {
+        // Arrange
+        Order order = new Order(ORDER_ID, USER_ID, PRICE);
+        when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.of(order));
+
+        // Act
+        assertThrows(IllegalStateException.class,
+                () -> orderService.changeStatus(ORDER_ID, OrderStatus.DELIVERED));
 
         // Assert
         verify(orderRepository, never()).save(any());

@@ -3,6 +3,7 @@ package org.kata.store.service;
 import java.math.BigDecimal;
 
 import org.kata.store.domain.Order;
+import org.kata.store.domain.OrderStatus;
 import org.kata.store.repository.OrderRepository;
 import org.kata.store.repository.UserRepository;
 
@@ -37,5 +38,9 @@ public class OrderService {
         Order order = new Order(orderId, userId, price);
         orderRepository.save(order);
         return order;
+    }
+
+    public void changeStatus(long orderId, OrderStatus target) {
+        // TODO: cambiar el estado del pedido
     }
 }
