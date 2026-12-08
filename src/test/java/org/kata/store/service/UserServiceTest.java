@@ -18,6 +18,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {
 
+    private static final long ID = 1L;
+    private static final String NAME = "Ana";
+    private static final String SURNAME = "García";
+
     @Mock
     private UserRepository userRepository;
 
@@ -31,26 +35,23 @@ class UserServiceTest {
     @Test
     void shouldSaveNewUser() {
         // Arrange
-        long id = 1L;
-        String name = "Ana";
-        String surname = "García";
+        when(userRepository.existsById(ID)).thenReturn(false);
 
         // Act
-        userService.register(id, name, surname);
+        userService.register(ID, NAME, SURNAME);
 
         // Assert
-        verify(userRepository).save(new User(id, name, surname));
+        verify(userRepository).save(new User(ID, NAME, SURNAME));
     }
 
     @Test
     void shouldRejectUserWithDuplicatedId() {
         // Arrange
-        long id = 1L;
-        when(userRepository.existsById(id)).thenReturn(true);
+        when(userRepository.existsById(ID)).thenReturn(true);
 
         // Act
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
-                () -> userService.register(id, "Ana", "García"));
+                () -> userService.register(ID, NAME, SURNAME));
 
         // Assert
         assertEquals("User with id 1 already exists", exception.getMessage());
@@ -59,11 +60,10 @@ class UserServiceTest {
     @Test
     void shouldNotSaveUserWithDuplicatedId() {
         // Arrange
-        long id = 1L;
-        when(userRepository.existsById(id)).thenReturn(true);
+        when(userRepository.existsById(ID)).thenReturn(true);
 
         // Act
-        assertThrows(IllegalArgumentException.class, () -> userService.register(id, "Ana", "García"));
+        assertThrows(IllegalArgumentException.class, () -> userService.register(ID, NAME, SURNAME));
 
         // Assert
         verify(userRepository, never()).save(any());

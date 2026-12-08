@@ -3,16 +3,9 @@ package org.kata.store.service;
 import org.kata.store.domain.User;
 import org.kata.store.repository.UserRepository;
 
-/*
- * TODO: Alta de usuarios.
- *
- * Requisitos (escribe primero el test de cada uno):
- *   - Se puede dar de alta un usuario con id, nombre y apellidos.
- *   - No se puede dar de alta un usuario con un id que ya existe: se lanza una excepción.
- *
- * Pista: recibe el UserRepository por constructor. Así, en el test, puedes pasarle un mock.
- */
 public class UserService {
+
+    private static final String DUPLICATED_USER_MESSAGE = "User with id %d already exists";
 
     private final UserRepository userRepository;
 
@@ -22,7 +15,7 @@ public class UserService {
 
     public void register(long id, String name, String surname) {
         if (userRepository.existsById(id)) {
-            throw new IllegalArgumentException("User with id " + id + " already exists");
+            throw new IllegalArgumentException(DUPLICATED_USER_MESSAGE.formatted(id));
         }
         userRepository.save(new User(id, name, surname));
     }
